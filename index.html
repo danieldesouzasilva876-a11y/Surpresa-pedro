@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Surpresa para Pedro 🏳️‍🌈</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #FF2D55;
+      --orange: #FF9500;
+      --yellow: #FFCC00;
+      --green:  #34C759;
+      --blue:   #007AFF;
+      --purple: #AF52DE;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      background: #0a0a0a;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── BANDEIRAS DE FUNDO ── */
+    .flags-bg {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 0;
+      opacity: 0.18;
+    }
+    .flags-bg span {
+      flex: 1;
+      animation: pulse 3s ease-in-out infinite alternate;
+    }
+    .flags-bg span:nth-child(1) { background: var(--red);    animation-delay: 0s; }
+    .flags-bg span:nth-child(2) { background: var(--orange); animation-delay: .2s; }
+    .flags-bg span:nth-child(3) { background: var(--yellow); animation-delay: .4s; }
+    .flags-bg span:nth-child(4) { background: var(--green);  animation-delay: .6s; }
+    .flags-bg span:nth-child(5) { background: var(--blue);   animation-delay: .8s; }
+    .flags-bg span:nth-child(6) { background: var(--purple); animation-delay: 1s; }
+
+    @keyframes pulse {
+      from { opacity: .6; } to { opacity: 1; }
+    }
+
+    /* ── PARTÍCULAS FLUTUANTES ── */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float linear infinite;
+      opacity: 0.55;
+    }
+    @keyframes float {
+      0%   { transform: translateY(110vh) scale(1); opacity: .6; }
+      100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+    }
+
+    /* ── CARD PRINCIPAL ── */
+    .card {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 3rem 2.5rem 2.5rem;
+      max-width: 480px;
+      width: 90%;
+      border-radius: 32px;
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255,255,255,0.15);
+      box-shadow: 0 0 80px rgba(0,0,0,0.5);
+      animation: cardIn .8s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes cardIn {
+      from { opacity:0; transform: translateY(40px) scale(.95); }
+      to   { opacity:1; transform: translateY(0) scale(1); }
+    }
+
+    /* bandeira arco-íris decorativa no topo do card */
+    .rainbow-bar {
+      height: 8px;
+      border-radius: 8px;
+      background: linear-gradient(90deg,
+        var(--red), var(--orange), var(--yellow),
+        var(--green), var(--blue), var(--purple));
+      margin-bottom: 2rem;
+      animation: shimmer 3s linear infinite;
+      background-size: 200% 100%;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* emoji de bandeira girando */
+    .flag-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 1rem;
+      animation: spin 6s linear infinite;
+      filter: drop-shadow(0 0 12px rgba(255,255,255,0.4));
+    }
+    @keyframes spin {
+      0%   { transform: rotate(0deg) scale(1); }
+      50%  { transform: rotate(180deg) scale(1.15); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      background: linear-gradient(135deg, var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: .75rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    /* ── BOTÃO SURPRESA ── */
+    .btn-surprise {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: 1rem 2.2rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple));
+      background-size: 300% 300%;
+      animation: gradientMove 4s ease infinite;
+      box-shadow: 0 6px 30px rgba(255,80,80,0.4);
+      transition: transform .15s, box-shadow .15s;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+    .btn-surprise:hover {
+      transform: scale(1.07);
+      box-shadow: 0 10px 40px rgba(175,82,222,0.5);
+    }
+    .btn-surprise:active { transform: scale(.97); }
+
+    @keyframes gradientMove {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ── TELA DO VÍDEO ── */
+    #video-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #000;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn .5s ease both;
+    }
+    #video-screen.show { display: flex; }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+    #video-screen video {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 16px;
+      box-shadow: 0 0 60px rgba(255,255,255,0.1);
+    }
+
+    .btn-back {
+      margin-top: 1.2rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: .55rem 1.5rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      transition: background .2s;
+    }
+    .btn-back:hover { background: rgba(255,255,255,0.2); }
+
+    /* mini bandeiras decorativas */
+    .mini-flags {
+      display: flex;
+      justify-content: center;
+      gap: .5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .mini-flag {
+      display: flex;
+      flex-direction: column;
+      width: 32px;
+      height: 22px;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    /* arco-íris */
+    .f-rainbow span { flex:1; }
+    .f-rainbow span:nth-child(1) { background:#FF0018; }
+    .f-rainbow span:nth-child(2) { background:#FFA52C; }
+    .f-rainbow span:nth-child(3) { background:#FFFF41; }
+    .f-rainbow span:nth-child(4) { background:#008018; }
+    .f-rainbow span:nth-child(5) { background:#0000F9; }
+    .f-rainbow span:nth-child(6) { background:#86007D; }
+    /* bissexual */
+    .f-bi span:nth-child(1) { flex:2; background:#D60270; }
+    .f-bi span:nth-child(2) { flex:1; background:#9B4F96; }
+    .f-bi span:nth-child(3) { flex:2; background:#0038A8; }
+    /* trans */
+    .f-trans span:nth-child(1) { background:#55CDFC; }
+    .f-trans span:nth-child(2) { background:#F7A8B8; }
+    .f-trans span:nth-child(3) { background:#FFFFFF; }
+    .f-trans span:nth-child(4) { background:#F7A8B8; }
+    .f-trans span:nth-child(5) { background:#55CDFC; }
+    /* lésbica */
+    .f-lesbian span:nth-child(1) { background:#D52D00; }
+    .f-lesbian span:nth-child(2) { background:#EF7627; }
+    .f-lesbian span:nth-child(3) { background:#FFFFFF; }
+    .f-lesbian span:nth-child(4) { background:#D162A4; }
+    .f-lesbian span:nth-child(5) { background:#B55690; }
+    /* não-binário */
+    .f-nb span:nth-child(1) { background:#FCF434; }
+    .f-nb span:nth-child(2) { background:#FFFFFF; }
+    .f-nb span:nth-child(3) { background:#9C59D1; }
+    .f-nb span:nth-child(4) { background:#2D2D2D; }
+    /* pansexual */
+    .f-pan span:nth-child(1) { background:#FF218C; }
+    .f-pan span:nth-child(2) { background:#FFD800; }
+    .f-pan span:nth-child(3) { background:#21B1FF; }
+
+    .mini-flag span { flex:1; }
+  </style>
+</head>
+<body>
+
+  <!-- fundo de faixas coloridas -->
+  <div class="flags-bg">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- partículas JS -->
+  <div class="particles" id="particles"></div>
+
+  <!-- CARD -->
+  <div class="card">
+    <div class="rainbow-bar"></div>
+    <span class="flag-emoji">🏳️‍🌈</span>
+    <h1>Oi, Pedro! 🎉</h1>
+    <p class="subtitle">Tem uma surpresa especial esperando por você...</p>
+
+    <button class="btn-surprise" onclick="abrirVideo()">
+      🎁 Ver minha surpresa!
+    </button>
+
+    <!-- mini bandeiras decorativas -->
+    <div class="mini-flags">
+      <div class="mini-flag f-rainbow"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="mini-flag f-bi"><span></span><span></span><span></span></div>
+      <div class="mini-flag f-trans"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="mini-flag f-lesbian"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="mini-flag f-nb"><span></span><span></span><span></span><span></span></div>
+      <div class="mini-flag f-pan"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- TELA DO VÍDEO -->
+  <div id="video-screen">
+    <video id="meu-video" controls autoplay>
+      <source src="video1.mp4" type="video/mp4">
+      <source src="video1.webm" type="video/webm">
+      Seu navegador não suporta vídeo HTML5.
+    </video>
+    <button class="btn-back" onclick="voltarInicio()">← Voltar</button>
+  </div>
+
+  <script>
+    // Partículas coloridas flutuando
+    const colors = ['#FF2D55','#FF9500','#FFCC00','#34C759','#007AFF','#AF52DE'];
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 14 + 6;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random()*100}%;
+        bottom:-${size}px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        animation-duration:${Math.random()*8+6}s;
+        animation-delay:${Math.random()*8}s;
+      `;
+      container.appendChild(p);
+    }
+
+    function abrirVideo() {
+      const screen = document.getElementById('video-screen');
+      screen.classList.add('show');
+      document.getElementById('meu-video').play();
+    }
+
+    function voltarInicio() {
+      const screen = document.getElementById('video-screen');
+      screen.classList.remove('show');
+      const v = document.getElementById('meu-video');
+      v.pause();
+      v.currentTime = 0;
+    }
+  </script>
+</body>
+</html>
